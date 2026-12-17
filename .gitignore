@@ -1,0 +1,10 @@
+data/pace16
+src/fvs_ptr
+src/fvs_splay
+src/fvs_check
+src/sals
+src/sals_meas
+src/sals_check
+src/idts
+src/idts_check
+__pycache__/

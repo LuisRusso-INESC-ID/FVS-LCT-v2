@@ -1,0 +1,3 @@
+[submodule "lct"]
+	path = lct
+	url = https://github.com/LuisRusso-INESC-ID/LCT.git

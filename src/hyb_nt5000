@@ -1,0 +1,3 @@
+#!/usr/bin/bash
+# LCT moves under the SALS schedule, Nt = 5000, reductions on.
+exec "$(dirname "$0")/fvs_ptr" -s -r "$@" 0.99 5000 50

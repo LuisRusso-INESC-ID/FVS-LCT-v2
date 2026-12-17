@@ -1,0 +1,3 @@
+#!/usr/bin/bash
+# SALS with Nt = 500, reductions on.
+exec "$(dirname "$0")/sals" -r "$@" 0.99 500 50
