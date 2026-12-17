@@ -1,0 +1,6 @@
+grid/n10000_p2_s1.graph
+grid/n10000_p3_s1.graph
+grid/n10000_p4_s1.graph
+grid/n100000_p2_s1.graph
+grid/n100000_p3_s1.graph
+grid/n100000_p4_s1.graph

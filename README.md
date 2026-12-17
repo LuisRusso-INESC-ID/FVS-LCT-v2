@@ -28,8 +28,10 @@ parent pointers (`fvs_ptr`) and splay-based link-cut trees
   `src/extra`: helper scripts for the early results.
 - `src/run_quality.sh`, `src/run_steps.sh`: batch runners
   with time and step budgets; `src/score.py` scores results.
-- `data/`: instance lists, step budgets, known optima and a
-  script that fetches the PACE 2016 instances.
+- `src/gen.py`: generator of the synthetic graphs.
+- `data/`: instance lists, step budgets, known optima, a
+  script that fetches the PACE 2016 instances and one that
+  generates the synthetic graphs (`get_synthetic.sh`).
 - `results/`: the raw results used in the paper.
 
 ## Build
@@ -101,6 +103,22 @@ slightly on the machine; step-budgeted runs (`run_steps.sh`)
 are deterministic. `meas_sals500` and `meas_sals5000` come
 from an earlier version of the instrumentation that sampled
 accepted steps only; they are superseded by `meas2_*`.
+
+Synthetic graphs (`rnd_*` and `grid_*` results): first run
+`../data/get_synthetic.sh`, then run, with B=t9 and
+SEEDS="8 9 10 11 12", and with B=t60 and SEEDS="8 9 10":
+
+    export PACE=../data/synthetic SEEDS
+    L=../data/random_list.txt
+    LIST=$L MOVES=rand BIN=hyb_nt500 ./run_quality.sh $B
+    LIST=$L MOVES=rand BIN=hyb_splay_nt500 ./run_quality.sh $B
+    LIST=$L MOVES=sals BIN=sals_nt5000 ./run_quality.sh $B
+    LIST=$L MOVES=sals BIN=sals_nt500 ./run_quality.sh $B
+    L=../data/grid_list.txt
+    LIST=$L MOVES="rand opt" BIN=hyb_nt500 ./run_quality.sh $B
+    LIST=$L MOVES="rand opt" BIN=hyb_splay_nt500 \
+      ./run_quality.sh $B
+    LIST=$L MOVES=sals BIN=sals_nt5000 ./run_quality.sh $B
 
 To score, for example:
 

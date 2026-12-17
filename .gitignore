@@ -8,3 +8,4 @@ src/sals_check
 src/idts
 src/idts_check
 __pycache__/
+data/synthetic
